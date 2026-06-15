@@ -5,6 +5,7 @@ const products = [
     category: "chicken",
     categoryLabel: "鸡肉",
     price: 39,
+    sales: 1286,
     size: "80g / 袋",
     pets: "犬猫通用，建议 3 月龄以上",
     tagline: "低温慢烘保留肉香，适合撕成小条做训练奖励。",
@@ -18,6 +19,7 @@ const products = [
     category: "freeze",
     categoryLabel: "冻干",
     price: 49,
+    sales: 932,
     size: "60g / 罐",
     pets: "犬猫通用，挑嘴期加餐",
     tagline: "轻盈酥脆，复水后可拌粮，适合敏感口味的小伙伴。",
@@ -31,6 +33,7 @@ const products = [
     category: "training",
     categoryLabel: "训练奖励",
     price: 42,
+    sales: 1180,
     size: "70g / 袋",
     pets: "犬用为主，小型犬友好",
     tagline: "小颗粒不脏手，外出训练、召回奖励和嗅闻游戏都顺手。",
@@ -44,6 +47,7 @@ const products = [
     category: "dental",
     categoryLabel: "洁齿",
     price: 36,
+    sales: 856,
     size: "8 支 / 袋",
     pets: "犬用，适合 5kg 以上",
     tagline: "韧性咀嚼口感，搭配薄荷与欧芹粉，饭后更清爽。",
@@ -57,6 +61,7 @@ const products = [
     category: "chicken",
     categoryLabel: "禽肉",
     price: 45,
+    sales: 764,
     size: "75g / 袋",
     pets: "犬猫通用，适合换口味",
     tagline: "鸭肉风味更温和，圆片易分掰，适合日常陪伴奖励。",
@@ -70,6 +75,7 @@ const products = [
     category: "training",
     categoryLabel: "训练奖励",
     price: 32,
+    sales: 1424,
     size: "90g / 盒",
     pets: "犬用，适合奖励和互动",
     tagline: "奶香轻盈，酥而不硬，适合做居家互动的小奖励。",
@@ -86,6 +92,7 @@ const state = {
 };
 
 const grid = document.querySelector("[data-product-grid]");
+const hotGrid = document.querySelector("[data-hot-grid]");
 const filterButtons = document.querySelectorAll("[data-filter]");
 const cartDrawer = document.querySelector("[data-cart-drawer]");
 const cartItems = document.querySelector("[data-cart-items]");
@@ -109,8 +116,44 @@ const modalFields = {
 };
 
 const formatCurrency = (value) => `¥${value.toLocaleString("zh-CN")}`;
+const formatSales = (value) => `月销 ${value.toLocaleString("zh-CN")}`;
 
 const getProduct = (id) => products.find((product) => product.id === id);
+
+const getBestSellers = () =>
+  [...products].sort((first, second) => second.sales - first.sales).slice(0, 3);
+
+const renderHotProducts = () => {
+  if (!hotGrid) return;
+
+  hotGrid.innerHTML = getBestSellers()
+    .map(
+      (product, index) => `
+        <article class="hot-card">
+          <button class="hot-image-button" type="button" data-open-product="${product.id}" aria-label="查看${product.name}详情">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" />
+          </button>
+          <div class="hot-card-body">
+            <span class="rank-badge">TOP ${index + 1}</span>
+            <div class="hot-title-row">
+              <h3>${product.name}</h3>
+              <strong>${formatCurrency(product.price)}</strong>
+            </div>
+            <p>${product.tagline}</p>
+            <div class="hot-meta">
+              <span>${formatSales(product.sales)}</span>
+              <span>${product.size}</span>
+            </div>
+            <div class="card-actions">
+              <button class="detail-button" type="button" data-open-product="${product.id}">查看详情</button>
+              <button class="add-button" type="button" data-add-cart="${product.id}" aria-label="加入${product.name}">+</button>
+            </div>
+          </div>
+        </article>
+      `,
+    )
+    .join("");
+};
 
 const renderProducts = () => {
   grid.innerHTML = products
@@ -125,6 +168,10 @@ const renderProducts = () => {
             <div class="product-title-row">
               <h3>${product.name}</h3>
               <span class="price">${formatCurrency(product.price)}</span>
+            </div>
+            <div class="sales-row">
+              <span>${formatSales(product.sales)}</span>
+              <span>${product.size}</span>
             </div>
             <p>${product.tagline}</p>
             <div class="meta-row">
@@ -344,5 +391,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderProducts();
+renderHotProducts();
 applyFilter("all");
 renderCart();
