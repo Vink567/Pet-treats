@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>岚禾小食 | 天然宠物零食</title>
+    <meta
+      name="description"
+      content="岚禾小食提供高端天然宠物零食，精选原切肉、冻干、洁齿和训练奖励小食。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="岚禾小食首页">
+        <span class="brand-mark" aria-hidden="true">LH</span>
+        <span>
+          <strong>岚禾小食</strong>
+          <small>Natural Pet Treats</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#products">精选零食</a>
+        <a href="#standards">安心标准</a>
+      </nav>
+      <button class="cart-button" type="button" data-open-cart aria-label="打开购物车">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M6.5 6h14l-1.6 8.1a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.7L5.8 3.8H3.5" />
+          <circle cx="9.4" cy="20" r="1.2" />
+          <circle cx="17" cy="20" r="1.2" />
+        </svg>
+        <span>购物车</span>
+        <strong data-cart-count>0</strong>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">单一原料 · 低温慢制 · 日常奖励</p>
+          <h1 id="hero-title">给毛孩子一口干净、真实的好味道</h1>
+          <p class="hero-text">
+            岚禾小食精选可溯源肉源与温和配方，做适合日常训练、陪伴和挑嘴时刻的天然宠物零食。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#products">选购零食</a>
+            <button class="secondary-link" type="button" data-open-cart>查看购物车</button>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/hero.jpg" alt="天然宠物零食摆放在明亮厨房台面上，旁边有猫和狗" />
+        </figure>
+      </section>
+
+      <section class="trust-strip" aria-label="品牌承诺">
+        <div>
+          <strong>0</strong>
+          <span>人工色素</span>
+        </div>
+        <div>
+          <strong>72h</strong>
+          <span>低温风干</span>
+        </div>
+        <div>
+          <strong>6</strong>
+          <span>精选配方</span>
+        </div>
+        <div>
+          <strong>100%</strong>
+          <span>中文标注成分</span>
+        </div>
+      </section>
+
+      <section class="section-heading" id="products">
+        <p class="eyebrow">Fresh Picks</p>
+        <h2>精选宠物零食</h2>
+        <p>按宠物日常场景挑选：补充蛋白、洁齿咀嚼、训练奖励和挑嘴加餐。</p>
+      </section>
+
+      <section class="product-workspace" aria-label="商品列表">
+        <div class="filter-bar" role="tablist" aria-label="商品分类筛选">
+          <button class="filter-chip is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+            全部
+          </button>
+          <button class="filter-chip" type="button" data-filter="chicken" role="tab" aria-selected="false">
+            鸡肉
+          </button>
+          <button class="filter-chip" type="button" data-filter="freeze" role="tab" aria-selected="false">
+            冻干
+          </button>
+          <button class="filter-chip" type="button" data-filter="dental" role="tab" aria-selected="false">
+            洁齿
+          </button>
+          <button class="filter-chip" type="button" data-filter="training" role="tab" aria-selected="false">
+            训练奖励
+          </button>
+        </div>
+        <div class="product-grid" data-product-grid></div>
+      </section>
+
+      <section class="standards" id="standards" aria-labelledby="standards-title">
+        <div>
+          <p class="eyebrow">Our Standard</p>
+          <h2 id="standards-title">像给家人选食物一样做宠物零食</h2>
+        </div>
+        <div class="standard-list">
+          <article>
+            <span>01</span>
+            <h3>短配方</h3>
+            <p>每款零食都控制主要原料和辅料数量，避开复杂调味。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>可拆解</h3>
+            <p>训练小粒、撕条和咀嚼棒都适合按体型分量喂食。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>好收纳</h3>
+            <p>规格适合两到三周内消耗，减少久放后的风味损耗。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-label="购物车">
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Cart</p>
+            <h2 id="cart-title">购物车</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-cart aria-label="关闭购物车">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="cart-items" data-cart-items></div>
+        <div class="cart-empty" data-cart-empty>
+          <p>购物车还是空的。</p>
+          <a href="#products" data-close-cart>去挑选</a>
+        </div>
+        <div class="drawer-footer">
+          <div class="total-row">
+            <span>合计</span>
+            <strong data-cart-total>¥0</strong>
+          </div>
+          <button class="checkout-button" type="button" data-checkout>提交订单</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="modal-layer" data-product-modal aria-hidden="true">
+      <article class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="icon-button modal-close" type="button" data-close-modal aria-label="关闭商品详情">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div class="modal-media">
+          <img data-modal-image alt="" />
+        </div>
+        <div class="modal-content">
+          <p class="eyebrow" data-modal-category></p>
+          <h2 id="modal-title" data-modal-name></h2>
+          <p class="modal-summary" data-modal-tagline></p>
+          <dl class="detail-list">
+            <div>
+              <dt>规格</dt>
+              <dd data-modal-size></dd>
+            </div>
+            <div>
+              <dt>适用</dt>
+              <dd data-modal-pets></dd>
+            </div>
+            <div>
+              <dt>成分</dt>
+              <dd data-modal-ingredients></dd>
+            </div>
+          </dl>
+          <div class="modal-buy-row">
+            <strong data-modal-price></strong>
+            <button class="primary-button" type="button" data-modal-add>加入购物车</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
