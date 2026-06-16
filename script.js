@@ -1,95 +1,4 @@
-const products = [
-  {
-    id: "chicken-strips",
-    name: "原切鸡胸肉条",
-    category: "chicken",
-    categoryLabel: "鸡肉",
-    petTypes: ["cat", "dog"],
-    price: 39,
-    sales: 1286,
-    size: "80g / 袋",
-    pets: "犬猫通用，建议 3 月龄以上",
-    tagline: "低温慢烘保留肉香，适合撕成小条做训练奖励。",
-    ingredients: "鸡胸肉、少量南瓜粉",
-    image: "assets/chicken-strips.jpg",
-    tags: ["高蛋白", "可撕条", "低脂"],
-  },
-  {
-    id: "freeze-dried-chicken",
-    name: "冻干鸡肉方粒",
-    category: "freeze",
-    categoryLabel: "冻干",
-    petTypes: ["cat", "dog"],
-    price: 49,
-    sales: 932,
-    size: "60g / 罐",
-    pets: "犬猫通用，挑嘴期加餐",
-    tagline: "轻盈酥脆，复水后可拌粮，适合敏感口味的小伙伴。",
-    ingredients: "鸡肉、鸡肝",
-    image: "assets/freeze-dried-chicken.jpg",
-    tags: ["冻干", "拌粮", "酥脆"],
-  },
-  {
-    id: "salmon-bites",
-    name: "三文鱼训练小粒",
-    category: "training",
-    categoryLabel: "训练奖励",
-    petTypes: ["dog"],
-    price: 42,
-    sales: 1180,
-    size: "70g / 袋",
-    pets: "犬用为主，小型犬友好",
-    tagline: "小颗粒不脏手，外出训练、召回奖励和嗅闻游戏都顺手。",
-    ingredients: "三文鱼、燕麦、亚麻籽",
-    image: "assets/salmon-bites.jpg",
-    tags: ["小颗粒", "欧米伽", "便携"],
-  },
-  {
-    id: "dental-sticks",
-    name: "草本洁齿咀嚼棒",
-    category: "dental",
-    categoryLabel: "洁齿",
-    petTypes: ["dog"],
-    price: 36,
-    sales: 856,
-    size: "8 支 / 袋",
-    pets: "犬用，适合 5kg 以上",
-    tagline: "韧性咀嚼口感，搭配薄荷与欧芹粉，饭后更清爽。",
-    ingredients: "鸡肉、豌豆粉、薄荷粉、欧芹粉",
-    image: "assets/dental-sticks.jpg",
-    tags: ["咀嚼", "草本", "饭后"],
-  },
-  {
-    id: "duck-coins",
-    name: "鸭肉圆片",
-    category: "chicken",
-    categoryLabel: "禽肉",
-    petTypes: ["cat", "dog"],
-    price: 45,
-    sales: 764,
-    size: "75g / 袋",
-    pets: "犬猫通用，适合换口味",
-    tagline: "鸭肉风味更温和，圆片易分掰，适合日常陪伴奖励。",
-    ingredients: "鸭胸肉、红薯粉",
-    image: "assets/duck-coins.jpg",
-    tags: ["温和", "易分掰", "日常"],
-  },
-  {
-    id: "goat-milk-biscuits",
-    name: "羊奶酪酥心饼",
-    category: "training",
-    categoryLabel: "训练奖励",
-    petTypes: ["dog"],
-    price: 32,
-    sales: 1424,
-    size: "90g / 盒",
-    pets: "犬用，适合奖励和互动",
-    tagline: "奶香轻盈，酥而不硬，适合做居家互动的小奖励。",
-    ingredients: "羊奶粉、鸡蛋、燕麦、山药粉",
-    image: "assets/goat-milk-biscuits.jpg",
-    tags: ["奶香", "酥脆", "互动"],
-  },
-];
+const products = LanheStore.getProducts();
 
 const state = {
   petFilter: "all",
@@ -189,6 +98,7 @@ const getDefaultAddress = () => {
   return user.addresses.find((address) => address.id === user.defaultAddressId) || user.addresses[0];
 };
 const createAddressId = () => `addr-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+const createOrderId = () => `order-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const ensureEntryAccess = () => {
   if (!getCurrentUser() && !isGuest()) {
     window.location.replace(getLoginUrl());
@@ -217,13 +127,7 @@ const updateAccountLink = () => {
 const getPetMatches = (product, petFilter) =>
   petFilter === "all" || product.petTypes.includes(petFilter);
 
-const foodCategories = [
-  { id: "all", label: "全部食品" },
-  { id: "chicken", label: "鸡肉" },
-  { id: "freeze", label: "冻干" },
-  { id: "dental", label: "洁齿" },
-  { id: "training", label: "训练奖励" },
-];
+const foodCategories = LanheStore.foodCategories;
 
 const getAvailableFoodCategories = () => {
   const available = new Set(
@@ -344,10 +248,52 @@ const getCartSummary = () => {
   let total = 0;
   state.cart.forEach((quantity, id) => {
     const product = getProduct(id);
+    if (!product) return;
     count += quantity;
     total += product.price * quantity;
   });
   return { count, total };
+};
+
+const getCartItems = () =>
+  [...state.cart.entries()]
+    .map(([id, quantity]) => {
+      const product = getProduct(id);
+      if (!product) return null;
+      return {
+        id: product.id,
+        name: product.name,
+        categoryLabel: product.categoryLabel,
+        image: product.image,
+        price: product.price,
+        quantity,
+        size: product.size,
+        subtotal: product.price * quantity,
+      };
+    })
+    .filter(Boolean);
+
+const createOrder = (selectedAddress) => {
+  const user = getCurrentUser();
+  const items = getCartItems();
+  const total = items.reduce((sum, item) => sum + item.subtotal, 0);
+  return {
+    id: createOrderId(),
+    createdAt: new Date().toISOString(),
+    status: "待配送",
+    customer: {
+      name: user?.name || selectedAddress.receiver,
+      email: getCurrentEmail() || "",
+    },
+    address: {
+      receiver: selectedAddress.receiver,
+      phone: selectedAddress.phone,
+      detail: selectedAddress.detail,
+      note: selectedAddress.note || "",
+    },
+    items,
+    total,
+  };
 };
 
 const renderCart = () => {
@@ -360,6 +306,7 @@ const renderCart = () => {
   cartItems.innerHTML = [...state.cart.entries()]
     .map(([id, quantity]) => {
       const product = getProduct(id);
+      if (!product) return "";
       return `
         <article class="cart-item">
           <img src="${product.image}" alt="${product.name}" />
@@ -897,6 +844,7 @@ confirmOrderButton.addEventListener("click", () => {
     return;
   }
 
+  LanheStore.saveOrder(createOrder(selectedAddress));
   state.cart.clear();
   renderCart();
   closeCheckoutModal();
